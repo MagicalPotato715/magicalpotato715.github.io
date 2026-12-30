@@ -13,3 +13,5 @@ In the future, this may contain many different things!
  - Walkthroughs
  - Progress reports
  - Maybe even a resume?
+
+This is the ReadME btw
