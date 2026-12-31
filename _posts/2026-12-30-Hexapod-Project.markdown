@@ -29,6 +29,9 @@ Specifically, these caveats generally as follows:
 
 **Solution:** Legged robots provide the ability of discrete leg placement. We don't have to care about getting stuck on terrain changes if we can decide on specific non-linear positional placements and/or maneuver around obstacles.
 
+From my Abstract:
+> Hexapods (six-legged robots) offer superior static and active stability to other legged robots, are more able to navigate terrain inaccessible to rovers, and can sustain significantly larger payloads than drones. Hexapods can be applied in fields, such as hazardous inspections, where, while eliminating human risk, stability in a rugged environment is key.
+
 #### Why 6 Legs?
 You've probably seen robotic quadrupeds - robot dogs, or robotic bipeds - robot humans on the internet. Conversely, when thinking about the idea of legged robotics its easy to decide on a centipede, or even a spider (8 leg) design.
 
