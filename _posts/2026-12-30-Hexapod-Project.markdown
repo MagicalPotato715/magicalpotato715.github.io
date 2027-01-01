@@ -14,6 +14,19 @@ Here's the story of how an idea spark led me on a year and a half long engineeri
 
 <!-- ISEF pic -->
 
+*this post is organized into the following sections:* </br>
+***Rationale - The WHY*** </br>
+ - *Why Legged Robots?* </br>
+ - *Why 6 Legs?* </br>
+
+***Engineering*** </br>
+ - *Step 1: Understanding Leg Structure* </br>
+ - *Step 2: Movement & Positioning* </br>
+ - *Step 3: Electronics* </br>
+ - *Step 4: Controller* </br>
+ - *Step 5: Miscellaneous Must-Knows!* </br>
+ - *Step 6: About My Project* </br>
+
 _Before we can start, we have to lay down a formal rationale: **WHY** are we doing this?_
 
 ### Rationale - The WHY
@@ -178,12 +191,19 @@ With Hexapods there's 3 main styles of gaits:
    moveToPos(5, getSingleLegGaitPoint(5, 0.83));
    ```
 
-
-
+*whew-* that was a lot of theory, are you ready to stop *thinking* and start *doing?* (wait no you still should think for this section)
 #### Step 3: Electronics
+Time to get to work! For this project, I used KiCAD to design the PCBs of each model and ordered from JLCPCB, but any other PCB software and manufacturer should work aswell.
+
+
+Let's first lay out some-
+**Design Constraints**
+
+
+
 #### Step 4: Controller
 #### Step 5: Miscellaneous Must-Knows!
-
+#### Step 6: About My Project
 
 
 
