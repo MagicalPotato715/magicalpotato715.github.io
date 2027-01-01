@@ -121,7 +121,64 @@ Each leg on a hexapod is offset by 60 degrees (approximately, depending on desig
 
 Therefore, it helps to consider target coordinates instead as 3D vectors in standard position (stemming from the base of each leg). Starting with a 3D motion vector global coordinates, firstly subtracting by the a vector of distance from the center to the base of each leg (105mm in my example), before rotating that vector by the negative degree that the base of the leg is positioned at. Note that each positioning angle is measured starting counterclockwise from the y axis.
 
+How this is defined in my code:
 `return Vector3(x, y, z).operator-(Vector3(0, 105, 0).rotate(globalLegPlacementDegrees[leg], Vector2(0, 0))).rotate(-globalLegPlacementDegrees[leg], Vector2(0, 0));`
+
+
+**Gait**
+Putting together our movement techniques, we can finally form gait - or how the hexapod walks. 
+In my code, for a leg **n** and a cycle point (float) t, I set up control of legs like this:
+```
+moveToPos(n, getSingleLegGaitPoint(n, t));
+```
+
+Now, what type of movement do we actually need for gaits?
+ - Lift Phase -> When a leg lifts off the ground, no longer supporting the robot, and moving to reach for a new position. On the front facing legs, this occurs when the leg is closed and closest to the body. For the back and middle legs, this is when the legs are outstretched backwards.
+ - Reach Phase -> Once in the air, a leg needs to move towards its new position in time for the next support frame. In the front, this is when the legs are reaching forward for more ground. In the back, this is when the legs are coming back to the center to begin pushing again. In code, reach and lift are the same phase, interpolating a sine function from 0-π for positions (some people use bezier curves) positions.
+ - Push/pull Phase -> The "straight line" section. This phase is in touch with the ground and its duration is largely determined by a desired **push fraction* (the percentage of time the leg spends on the ground) rather than the physical length of the movement. As the name suggests, the back legs are the ones pushing out/backwards, and the front legs are pulling in.
+
+<!-- Push reach pic -->
+
+An advantage of the system outlined in the sections above (IK, Lerp, Euclid transform) is that it provides us the ability to enable these phases simultaneously across several legs and actually have locomotion! With linear interpolation, you gain the crucial ability to constantly update the leg positions for complex motions rather than being locked in to general motions. With the traditional servo library commands, you can only either set targets for all servos simultaneously or sequentially, but you have to allow for the movements to complete and lack the ability to operate motors "during" another's movement. Critically, instead of moving any leg at once, or all legs to a general motion, you set each one on its own cycle, and update the complete set incrementally, giving you total control.
+
+With Hexapods there's 3 main styles of gaits:
+- Tripod gait -> most widely used and with good reason. Two alternating sets of 3 legs, one moving over another. This provides the traditional "spider-like" look, and has the fastest overall movement speed of the 3 gaits. Quite simple to code two, have each leg in a set move at the same time, and the two sets to alternate in pushing and reaching. Note that in use, this gait has a "lock step march" feeling to it due to the routine rhythm of the two sets of legs.
+
+   Code for a Tripod gait looks like this:
+   ```
+   moveToPos(0, getSingleLegGaitPoint(0, 0.0));
+   moveToPos(1, getSingleLegGaitPoint(1, 0.5));
+   moveToPos(2, getSingleLegGaitPoint(2, 0.0));
+   moveToPos(3, getSingleLegGaitPoint(3, 0.5));
+   moveToPos(4, getSingleLegGaitPoint(4, 0.0));
+   moveToPos(5, getSingleLegGaitPoint(5, 0.5));
+   ```
+
+- Ripple gait -> Next up, while Tripod gait has 3 legs identically in the air at a time, ripple gait - like the name suggests - has two legs in the air, one constantly trading off for a new leg. Slightly slower than Tripod gait, the lifting legs begin when one leg connects back to the ground and while the other is in the air. The key with making a ripple gait is with the specific timings, leg tradeoffs, and push fractions. With ripple gait, the order of movement is especially important (a modest push fraction similar to that of tripod gait should be used here, like 0.5-0.63).
+
+   Code for a Ripple gait looks like this:
+   ```
+   moveToPos(0, getSingleLegGaitPoint(0, 0.0));
+   moveToPos(1, getSingleLegGaitPoint(1, 0.67));
+   moveToPos(2, getSingleLegGaitPoint(2, 0.33));
+   moveToPos(3, getSingleLegGaitPoint(3, 0.83));
+   moveToPos(4, getSingleLegGaitPoint(4, 0.17));
+   moveToPos(5, getSingleLegGaitPoint(5, 0.5));
+   ```
+   
+- Wave gait -> Finally, the slowest gait, and most common within simpler "lower level" legged and hexapod robotics designs. Wave gait consists of simply completely moving each individual leg at a time while the others simple support. While this is the slowest gait, it is also the most stable - in fact, wave gait is used by centipedes! (to really achieve a wave effect with this system, use large push fraction like 0.833)
+
+   Code for a Ripple gait looks like this:
+   ```
+   moveToPos(0, getSingleLegGaitPoint(0, 0.0));
+   moveToPos(1, getSingleLegGaitPoint(1, 0.17));
+   moveToPos(2, getSingleLegGaitPoint(2, 0.33));
+   moveToPos(3, getSingleLegGaitPoint(3, 0.50));
+   moveToPos(4, getSingleLegGaitPoint(4, 0.67));
+   moveToPos(5, getSingleLegGaitPoint(5, 0.83));
+   ```
+
+
 
 #### Step 3: Electronics
 #### Step 4: Controller
