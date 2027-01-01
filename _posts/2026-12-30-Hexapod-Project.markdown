@@ -14,18 +14,19 @@ Here's the story of how an idea spark led me on a year and a half long engineeri
 
 <!-- ISEF pic -->
 
-*this post is organized into the following sections:* </br>
-***Rationale - The WHY*** </br>
- - *Why Legged Robots?* </br>
- - *Why 6 Legs?* </br>
+*this post is organized into the following sections:*
 
-***Engineering*** </br>
- - *Step 1: Understanding Leg Structure* </br>
- - *Step 2: Movement & Positioning* </br>
- - *Step 3: Electronics* </br>
- - *Step 4: Controller* </br>
- - *Step 5: Miscellaneous Must-Knows!* </br>
- - *Step 6: About My Project* </br>
+***Rationale - The WHY***
+ - *Why Legged Robots?*
+ - *Why 6 Legs?*
+
+***Engineering***
+ - *Step 1: Understanding Leg Structure*
+ - *Step 2: Movement & Positioning*
+ - *Step 3: Electronics*
+ - *Step 4: Controller*
+ - *Step 5: Miscellaneous Must-Knows!*
+ - *Step 6: About My Project*
 
 _Before we can start, we have to lay down a formal rationale: **WHY** are we doing this?_
 
@@ -112,7 +113,6 @@ Here's how to solve inverse kinematics for a hexapod leg:
 <!-- IK formulae pic -->
 
 **Linear Interpolation**
-
 Linear interpolation is a technique that arises when we try to use our shiny new inverse kinematics. 
 
 
