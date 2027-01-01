@@ -12,7 +12,7 @@ That's what I spent 2025-2026 figuring out!
 
 Here's the story of how an idea spark led me on a year and a half long engineering journey ending at ISEF Phoenix!
 
-<!-- ISEF pick -->
+<!-- ISEF pic -->
 
 _Before we can start, we have to lay down a formal rationale: **WHY** are we doing this?_
 
@@ -82,6 +82,10 @@ We said we'd consider each leg as its own robotic arm working within its own loc
 With a robot arm of **n** angled joints and known section lengths, if we knew the angle of each of those joints, with forward kinematics we can simply solve for the end position of the arm. Now, what if we started with a known end position the arm, the same section lengths, but unknown joint angles for this configuration? Could we try undoing the forward kinematics from an endpoint to figure out what the arm looks like? Thats what inverse kinematics is!
 
 
+**Inverse Kinematics**
+Inverse kinematics is a system or set of equations that allows you to solve for the necessary joint angles to achieve a desired target position. Notably, inverse kinematics functions within a leg's local coordinate system.
+
+
 Here's how to solve inverse kinematics for a hexapod leg:
 <!-- IK side and overhead pic side by side -->
  - As with any Geometry problem, we start by defining what we know. Begin by drawing lines, starting from the base of the coxa, along each segment ending at the tip of the tibia. The coxa, femur, and tibia lengths can be denoted as l, a, and b respectively.
@@ -91,12 +95,33 @@ Here's how to solve inverse kinematics for a hexapod leg:
  - The joint angles we need to solve for are thus denoted as (phi) ϕ1, ϕ2, ϕ3 (coxa, femur, tibia). Note their individual spans / what axes they're touching, this is due to how the joints are positioned and how the servos process their angles.
  - We will be using trigonometry to solve these angles, thats why we need to split ϕ2 into (alpha) α and (beta) β and add supplementary angle (omega) ω to ϕ3.
  - Now its trig time! Use inverse tangent to solve ϕ1. For ϕ2, use inverse tangent again to solve for α, use and solve the law of cosines for β. Finally, solving the law of cosines gets you ω. Since it's supplementary to ϕ3, 180 - ω does the job.
- 
-
-
 
 <!-- IK formulae pic -->
 
+**Linear Interpolation**
+
+Linear interpolation is a technique that arises when we try to use our shiny new inverse kinematics. 
+
+
+How would you have inverse kinematics move along a straight line? Define endpoints A and B along the line and move from one to another. However, in practice, each motor displaces a different amount and takes a different amount of time to reach a new target. This results in an often nonlinear, curving motion. This is undesirable, especially when you need to be able to support weight throughout long pushing walk-cycles. By only moving to critical points in the walk cycle, only those points are precisely met, nothing else.
+
+
+The solution? If the targets are the only precise points, simply make every point a target point.
+
+
+Linear interpolation is used to split the job of moving between two points into many intermediary points in a straight line. In code, we use the `lerp(a, b, t)` function and slowly increase t from 0 - 1 to find points in between a and b.
+
+
+**Euclidean Transformations**
+The final step in the process: once we have a way of precisely moving each leg in its local space, we need to find a way turn global commands into ones that each leg can understand in its own space. 
+
+<!-- Each leg's local space pic -->
+
+Each leg on a hexapod is offset by 60 degrees (approximately, depending on design), so trying to map coordinates between different angled planes is very difficult, especially if you try to brute force or hardcode a transition. This step took me perhaps the longest to figure out because it is a problem specific to hexapod, not arms, so there wasn't much publicly available to base off of.
+
+Therefore, it helps to consider target coordinates instead as 3D vectors in standard position (stemming from the base of each leg). Starting with a 3D motion vector global coordinates, firstly subtracting by the a vector of distance from the center to the base of each leg (105mm in my example), before rotating that vector by the negative degree that the base of the leg is positioned at. Note that each positioning angle is measured starting counterclockwise from the y axis.
+
+`return Vector3(x, y, z).operator-(Vector3(0, 105, 0).rotate(globalLegPlacementDegrees[leg], Vector2(0, 0))).rotate(-globalLegPlacementDegrees[leg], Vector2(0, 0));`
 
 #### Step 3: Electronics
 #### Step 4: Controller
