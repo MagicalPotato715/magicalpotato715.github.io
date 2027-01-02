@@ -28,6 +28,7 @@ Here's the story of how an idea spark led me on a year and a half long engineeri
 
 ***About My Project***
 
+
 _Before we can start, we have to lay down a formal rationale: **WHY** are we doing this?_
 
 ### Rationale - The WHY
@@ -241,7 +242,92 @@ Below are common hexapod components:
  - For certain MCUs, do not connect your computer to the MCU and/or flash code while battery power is connected; after flashing, physically disconnect and *then* turn on power to test. This is to protect your electronics and/or computer from potential damage due to there being two power sources.
  - For the previous reason, and for general testing QoL, I recommend having a manual activation command for the servos rather than an immediate start up.
 
+
 ### About My Project
+
+My project was on developing a robotic hexapod by myself, and to design it as a platform for specialization in a wide variety of purposes. Over the 14 month time frame, I started from scratch - with no previous engineering experience, iterated through 5 models, and failed many times.
+
+// explain mark name
+// Explain timeline / science fair cycles
+
+<!-- Mk 1 pic -->
+**Mark I**
+My very first model, featuring 2 weeks of concentrated work.
+
+
+<!-- Mk 2 pic -->
+**Mark II (2025 SEF model)**
+
+Improvements:
+ - Improved strength and stability
+ - Able to walk slightly
+ - Carrying capacity increased to 150g
+ - Utilized a Printed Circuit Board
+
+Issues: 
+ - Weak
+ - Tethered
+ - Hard-coded actions
+ - Uncalibrated motors
+
+
+<!-- Mk 3 pic -->
+**Mark III (unsuccessful)**
+
+Improvements: 
+ - Redesigned chassis + 3x larger
+ - Improved motors + calibrated
+ - Radio remote control
+ - Inverse kinematics actuation
+ - Utilized a carried battery
+
+Issues:
+ - 3D printed chassis issues
+ - PCB Failure
+ - MCU Failure
+ - Missing power safety measures or system status communication.
+
+
+<!-- Mk 4 pic -->
+**Mark IV (first successful model)**
+
+Improvements:
+ - Successful PCB
+ - Rocker switch power control
+ - Improved 3D printed chassis
+ - Carrying capacity increased to 2 lb
+ - Improved MCU compute
+ - Simultaneous inverse kinematics for all legs
+
+Issues:
+ - Motor jitter
+ - Motors are weak and constantly operating at stall.
+ - Electronic components unsecured
+ - SW gait change syncing issues
+
+
+<!-- Mk 5 pic -->
+**Mark V (2026 SEF model)**
+
+Improvements:
+ - Significantly improved motors.
+ - Motor jitter resolved mechanically
+ - Carrying capacity 10 lb
+ - Improved SW gait syncing
+ - IMU course correction
+
+Future Improvements:
+ - ML gait extreme terrain navigation
+ - Terrain-based gait adaptation
+ - Neural Network autonomous gait
+ - Vision model utilization
+ - Specialized leg capabilities
+
+
+
+
+
+
 
 
 
